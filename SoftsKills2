@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Comparativa: Hard Skills vs. Soft Skills</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcfb;
+            color: #1f2937;
+        }
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .skill-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .skill-button.active {
+            background-color: #1e40af;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            max-width: 700px;
+            margin: auto;
+        }
+        .balance-beam {
+            width: 100%;
+            height: 8px;
+            background-color: #9ca3af;
+            border-radius: 4px;
+            position: relative;
+            margin-top: 30px;
+        }
+        .balance-fulcrum {
+            position: relative;
+            width: 100%;
+            height: 30px;
+        }
+        .balance-fulcrum::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 20px solid #9ca3af;
+        }
+        .question-card {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-left: 5px solid #3b82f6; 
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .essay-block {
+            background-color: #fef9f9;
+            border: 1px solid #fecaca;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        .key-stat {
+            background-color: #fcd34d;
+            color: #78350f;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            display: inline-block;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .accordion-button {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            cursor: pointer;
+            padding: 1rem;
+            width: 100%;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        .accordion-button:hover {
+            background-color: #e5e7eb;
+        }
+        .accordion-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            background-color: #fff;
+        }
+        .accordion-content.active {
+            max-height: 500px;
+            padding: 1rem;
+        }
+        .skill-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl font-bold text-blue-800">Analisi e Valutazione delle Competenze Professionali</h1>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+
+        <section id="intro" class="text-center mb-24">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Hard Skills e Soft Skills: Un Confronto Strutturale</h2>
+            <p class="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto">
+                In un contesto lavorativo in rapida evoluzione, il successo professionale è determinato dalla sinergia tra abilità tecniche certificate e competenze comportamentali trasversali.
+            </p>
+            <div class="key-stat mx-auto text-2xl md:text-3xl">
+                Secondo ricerche di Harvard e Stanford, l'<strong>85% del successo di carriera</strong> è determinato dalle Soft Skills.
+            </div>
+        </section>
+
+        <section id="definitions" class="mb-24">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white p-10 rounded-xl shadow-lg border border-blue-100">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-4 text-blue-700">🧠</span>
+                        <h3 class="text-3xl font-bold text-gray-800">Hard Skills (Competenze Tecniche)</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-justify">
+                        Le Hard Skills rappresentano le abilità specifiche, quantificabili e misurabili, essenziali per l'esecuzione di mansioni professionali. La loro acquisizione avviene primariamente tramite percorsi educativi formali, certificazioni e pratica operativa diretta, costituendo il fondamento del "sapere tecnico" dell'individuo.
+                    </p>
+                    <ul class="space-y-3 mt-6">
+                        <li class="flex items-center text-gray-700"><span class="text-green-600 mr-3 text-xl">✅</span> Specificità di settore e ruolo operativo</li>
+                        <li class="flex items-center text-gray-700"><span class="text-green-600 mr-3 text-xl">✅</span> Elevata oggettività e certificabilità formale</li>
+                        <li class="flex items-center text-gray-700"><span class="text-green-600 mr-3 text-xl">✅</span> Apprendimento strutturato e valutabile</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-10 rounded-xl shadow-lg border border-blue-100">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-4 text-orange-600">🤝</span>
+                        <h3 class="text-3xl font-bold text-gray-800">Soft Skills (Competenze Trasversali)</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-justify">
+                        Le Soft Skills sono attributi interpersonali e comportamentali che influenzano la modalità con cui l'individuo interagisce e opera nell'ambiente di lavoro. Non sono legate a una mansione specifica, ma sono fondamentali per la produttività, la leadership e l'adattabilità. Vengono definite come "people skills" o "competenze di autogestione" e sono associate all'Intelligenza Emotiva e Sociale (EQ).
+                    </p>
+                    <p class="text-gray-600 mb-4 text-justify font-semibold border-t pt-4 mt-4 border-orange-100">
+                        Il loro ruolo è determinante: se le competenze tecniche (Hard Skills) possono garantire un colloquio, sono le competenze trasversali (Soft Skills) a consentire al lavoratore di ottenere e mantenere il posto di lavoro, migliorando le prospettive di carriera a lungo termine.
+                    </p>
+                    <ul class="space-y-3 mt-6">
+                        <li class="flex items-center text-gray-700"><span class="text-green-600 mr-3 text-xl">✅</span> Trasferibilità e applicabilità universale</li>
+                        <li class="flex items-center text-gray-700"><span class="text-green-600 mr-3 text-xl">✅</span> Misura dell'Intelligenza Emotiva e Sociale (EQ)</li>
+                        <li class="flex items-center text-gray-700"><span class="text-green-600 mr-3 text-xl">✅</span> Sviluppo continuo tramite esperienza e riflessione</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="balance" class="text-center mb-24">
+            <h2 class="text-3xl font-bold mb-4 text-gray-800">Il Paradigma dell'Equilibrio Competenze</h2>
+            <p class="text-gray-600 mb-12 max-w-3xl mx-auto">
+                L'efficacia professionale deriva da un bilanciamento ottimale delle due tipologie di competenze. Le Hard Skills definiscono l'idoneità iniziale (ottenere il colloquio), mentre le Soft Skills determinano la traiettoria di carriera e il successo a lungo termine (ottenere e mantenere il lavoro).
+            </p>
+            <div class="max-w-md mx-auto">
+                <div class="flex justify-between items-end text-center text-xl font-extrabold mb-4">
+                    <div class="w-1/2 text-blue-800">
+                        <span class="text-6xl">🧠</span>
+                        <p class="mt-3">HARD SKILLS</p>
+                    </div>
+                    <div class="w-1/2 text-orange-600">
+                        <span class="text-6xl">🤝</span>
+                        <p class="mt-3">SOFT SKILLS</p>
+                    </div>
+                </div>
+                <div class="balance-fulcrum"></div>
+                <div class="balance-beam"></div>
+            </div>
+        </section>
+
+        <section id="skills-explorer" class="mb-24">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Esploratore di Competenze</h2>
+            <p class="text-gray-600 max-w-4xl mx-auto mb-10 text-center">
+                Esplora esempi concreti di Hard Skills e Soft Skills nei diversi ambiti professionali.
+            </p>
+            
+            <div class="flex justify-center gap-4 mb-10">
+                <button class="skill-button px-6 py-3 rounded-lg bg-blue-600 text-white active" onclick="showSkills('hard')">
+                    🧠 Hard Skills
+                </button>
+                <button class="skill-button px-6 py-3 rounded-lg bg-gray-200 text-gray-700" onclick="showSkills('soft')">
+                    🤝 Soft Skills
+                </button>
+            </div>
+
+            <div id="hard-skills" class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-blue-700 mb-2">💻 Informatica</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Programmazione (Python, Java, C++)</li>
+                            <li>• Database Management (SQL, MongoDB)</li>
+                            <li>• Cybersecurity</li>
+                            <li>• Cloud Computing (AWS, Azure)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-blue-700 mb-2">📊 Marketing</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• SEO/SEM</li>
+                            <li>• Google Analytics</li>
+                            <li>• Content Marketing</li>
+                            <li>• Social Media Management</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-blue-700 mb-2">💰 Finanza</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Analisi Finanziaria</li>
+                            <li>• Contabilità</li>
+                            <li>• Excel Avanzato</li>
+                            <li>• Risk Management</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-blue-700 mb-2">🎨 Design</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Adobe Creative Suite</li>
+                            <li>• UI/UX Design</li>
+                            <li>• Figma, Sketch</li>
+                            <li>• Typography</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="soft-skills" class="max-w-4xl mx-auto hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-orange-600 mb-2">🗣️ Comunicazione</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Ascolto attivo</li>
+                            <li>• Presentazioni efficaci</li>
+                            <li>• Negoziazione</li>
+                            <li>• Comunicazione scritta</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-orange-600 mb-2">👥 Leadership</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Gestione del team</li>
+                            <li>• Delega efficace</li>
+                            <li>• Motivazione</li>
+                            <li>• Mentoring</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-orange-600 mb-2">🧩 Problem Solving</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Pensiero critico</li>
+                            <li>• Creatività</li>
+                            <li>• Decision making</li>
+                            <li>• Analisi strategica</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h4 class="font-bold text-lg text-orange-600 mb-2">🔄 Adattabilità</h4>
+                        <ul class="text-gray-600 space-y-1 text-sm">
+                            <li>• Flessibilità</li>
+                            <li>• Gestione del cambiamento</li>
+                            <li>• Resilienza</li>
+                            <li>• Apprendimento continuo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="mb-24">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Confronto Dettagliato</h2>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-4">
+                    <button class="accordion-button" onclick="toggleAccordion(0)">
+                        📚 Modalità di Apprendimento
+                    </button>
+                    <div class="accordion-content">
+                        <div class="grid md:grid-cols-2 gap-6 p-4">
+                            <div>
+                                <h4 class="font-bold text-blue-700 mb-2">Hard Skills</h4>
+                                <p class="text-gray-600 text-sm">Apprendimento formale attraverso corsi, certificazioni, formazione tecnica e pratica strutturata.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-600 mb-2">Soft Skills</h4>
+                                <p class="text-gray-600 text-sm">Sviluppo attraverso esperienza, feedback, riflessione personale e interazioni sociali.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <button class="accordion-button" onclick="toggleAccordion(1)">
+                        📏 Misurabilità e Valutazione
+                    </button>
+                    <div class="accordion-content">
+                        <div class="grid md:grid-cols-2 gap-6 p-4">
+                            <div>
+                                <h4 class="font-bold text-blue-700 mb-2">Hard Skills</h4>
+                                <p class="text-gray-600 text-sm">Facilmente misurabili con test, esami, certificazioni e dimostrazioni pratiche.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-600 mb-2">Soft Skills</h4>
+                                <p class="text-gray-600 text-sm">Più difficili da valutare; richiedono osservazione comportamentale e feedback a 360 gradi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <button class="accordion-button" onclick="toggleAccordion(2)">
+                        🔄 Trasferibilità tra Settori
+                    </button>
+                    <div class="accordion-content">
+                        <div class="grid md:grid-cols-2 gap-6 p-4">
+                            <div>
+                                <h4 class="font-bold text-blue-700 mb-2">Hard Skills</h4>
+                                <p class="text-gray-600 text-sm">Specifiche per settore o ruolo; limitata trasferibilità tra ambiti diversi.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-600 mb-2">Soft Skills</h4>
+                                <p class="text-gray-600 text-sm">Alta trasferibilità; applicabili in qualsiasi contesto professionale e personale.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <button class="accordion-button" onclick="toggleAccordion(3)">
+                        ⏱️ Obsolescenza
+                    </button>
+                    <div class="accordion-content">
+                        <div class="grid md:grid-cols-2 gap-6 p-4">
+                            <div>
+                                <h4 class="font-bold text-blue-700 mb-2">Hard Skills</h4>
+                                <p class="text-gray-600 text-sm">Soggette a obsolescenza tecnologica; richiedono aggiornamento continuo.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-600 mb-2">Soft Skills</h4>
+                                <p class="text-gray-600 text-sm">Rimangono rilevanti nel tempo; costituiscono competenze evergreen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="paradosso" class="mb-24">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-10 rounded-2xl shadow-lg border-2 border-purple-200 mb-12">
+                    <h2 class="text-3xl font-bold text-purple-900 mb-6 text-center">Il Paradosso dell'Empatia: Da "Soft Skill" a Intelligenza Strategica</h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-800 mb-4">📊 Punti Chiave</h3>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+                                <h4 class="text-xl font-bold text-purple-700 mb-3">1. L'Empatia: Valutata ma non premiata</h4>
+                                <p class="text-gray-700 leading-relaxed">
+                                    Le aziende cercano empatia e intelligenza emotiva durante i colloqui, ma premiano i leader con metriche "rigide" (come ricavi e costi) che spesso richiedono di ignorarle. L'empatia è una <strong> competenza strategica </strong>, ma non viene misurata nelle valutazioni delle performance.
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+                                <h4 class="text-xl font-bold text-purple-700 mb-3">2. L'Empatia è una Disciplina Difficile, non "Soft"</h4>
+                                <p class="text-gray-700 leading-relaxed mb-3">
+                                  L’empatia è <strong> un’attività investigativa </strong> che richiede precisione, analisi e la capacità di comprendere i fattori cognitivi e culturali. È la competenza più difficile nel business moderno perché è sfuggente e impegnativa, ma non per la sua natura emotiva.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-100 p-6 rounded-xl border-l-4 border-purple-600">
+                            <h4 class="text-xl font-bold text-purple-800 mb-4">💎 L'Empatia come Vantaggio Competitivo Solido</h4>
+                            <p class="text-gray-800 mb-4 leading-relaxed">
+                                Quando praticata come intelligenza strategica, l'empatia smette di essere un lusso e diventa <strong> chiarezza strategica </strong>:
+                            </p>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="text-purple-600 mr-3 text-xl mt-1">•</span>
+                                    <div>
+                                        <strong>Allineamento e Riduzione Frizioni:</strong> Ispira i team riconoscendo le vere difficoltà.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-purple-600 mr-3 text-xl mt-1">•</span>
+                                    <div>
+                                        <strong>Scoperta di Bisogni Inespressi:</strong> Rileva schemi sistemici e previene disastri aziendali.
+                                    </div>
+                                </li>
+                            </ul>
+                            <p class="text-gray-700 mt-4 italic leading-relaxed">
+                                La sfida consiste nel valutare non tanto la performance, quanto piuttosto la sua <strong> applicabilità pratica </strong> e la capacità di identificare in modo approfondito i <strong> bisogni individuali </strong> .
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-red-50 to-orange-50 p-10 rounded-2xl shadow-lg border-2 border-red-200">
+                    <h2 class="text-3xl font-bold text-red-900 mb-6 text-center">Il Costo Nascosto: Il Divario Cronico nelle Soft Skills</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <h3 class="text-2xl font-bold text-red-800 mb-4">⚠️ Perché il Divario nelle Soft Skills Continua a Danneggiare i Luoghi di Lavoro</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                             La mancanza di soft skills tra i dipendenti causa gravi <strong> conseguenze economiche: </strong> assunzioni meno efficaci, calo della produttività e aumento dei conflitti interni. Questo problema colpisce tutta la forza lavoro, non solo i meno esperti.
+                            </p>
+                        </div>
+
+                        <div class="bg-red-100 p-6 rounded-xl border-l-4 border-red-600">
+                            <h4 class="text-xl font-bold text-red-800 mb-4">🔍 Tre Motivi per Cui il Divario Persiste:</h4>
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h5 class="font-bold text-red-700 mb-2">1. Assumere evitando il divario non funziona</h5>
+                                    <p class="text-gray-700 text-sm">
+                                        Non è possibile colmare il gap solo attraverso le assunzioni, specialmente in settori tecnici ad alta domanda.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h5 class="font-bold text-red-700 mb-2">2. La formazione richiede profonda adesione</h5>
+                                    <p class="text-gray-700 text-sm">
+                                        Le soft skills riguardano l'autoregolazione e non possono essere imposte.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h5 class="font-bold text-red-700 mb-2">3. L'approccio manageriale è frammentario</h5>
+                                    <p class="text-gray-700 text-sm">
+                                        La maggior parte dei manager affronta i problemi di soft skills solo "secondo necessità" (ritardi, errori, conflitti), in modo incostante e non sistematico.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border-l-4 border-orange-400">
+                            <p class="text-sm text-gray-600 italic">
+                                <strong>Fonte:</strong> Bruce Tulgan (2024), "Why the soft skills gap continues to damage workplaces," Forbes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="questions" class="mb-24">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Domande di Riflessione Critica</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="question-card">
+                    <div class="space-y-4">
+                        <p class="text-gray-700 text-base leading-relaxed">
+                            Tutti concordano sul fatto che empatia e soft skills generino valore economico e sociale.
+                        </p>
+                        <p class="text-gray-800 font-semibold text-lg leading-relaxed">
+                            Allora perché le organizzazioni continuano a privilegiare indicatori quantitativi e risultati immediati?
+                        </p>
+                        <p class="text-gray-800 font-semibold text-lg leading-relaxed">
+                            E se lo sviluppo di queste competenze richiede tempo, contesto e riflessione, perché la formazione resta superficiale?
+                        </p>
+                        <p class="text-gray-800 font-semibold text-lg leading-relaxed">
+                            Quali interventi o potenziamenti formativi dovrebbero essere implementati per garantire che i giovani sviluppino le competenze trasversali più efficaci per i colloqui?
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">© 2024 Analisi Competenze Professionali. Materiale didattico.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSkills(type) {
+            const hardSkills = document.getElementById('hard-skills');
+            const softSkills = document.getElementById('soft-skills');
+            const buttons = document.querySelectorAll('.skill-button');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (type === 'hard') {
+                hardSkills.classList.remove('hidden');
+                softSkills.classList.add('hidden');
+                buttons[0].classList.add('active');
+                buttons[0].classList.remove('bg-gray-200', 'text-gray-700');
+                buttons[0].classList.add('bg-blue-600', 'text-white');
+                buttons[1].classList.remove('bg-blue-600', 'text-white');
+                buttons[1].classList.add('bg-gray-200', 'text-gray-700');
+            } else {
+                hardSkills.classList.add('hidden');
+                softSkills.classList.remove('hidden');
+                buttons[1].classList.add('active');
+                buttons[1].classList.remove('bg-gray-200', 'text-gray-700');
+                buttons[1].classList.add('bg-orange-600', 'text-white');
+                buttons[0].classList.remove('bg-blue-600', 'text-white');
+                buttons[0].classList.add('bg-gray-200', 'text-gray-700');
+            }
+        }
+
+        function toggleAccordion(index) {
+            const contents = document.querySelectorAll('.accordion-content');
+            const content = contents[index];
+            
+            content.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
